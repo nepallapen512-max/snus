@@ -1,0 +1,196 @@
+!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NordicSnus.ro | Snus original din Suedia 🇸🇪</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background-color: #f5f5f5;
+            color: #222;
+        }
+
+        header {
+            background-color: #0b0c10;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 1rem;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #00b4d8;
+        }
+
+        .hero {
+            background: url('https://images.unsplash.com/photo-1581092795360-48e0e1c4f79a?auto=format&fit=crop&w=1500&q=80') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 10rem 2rem;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            background-color: #00b4d8;
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background-color: #0077b6;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 4rem 2rem;
+            background: white;
+        }
+
+        .product {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            text-align: center;
+            border-radius: 10px;
+            transition: 0.3s ease;
+        }
+
+        .product:hover {
+            transform: scale(1.03);
+        }
+
+        .product img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background: #0b0c10;
+            color: #ccc;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: #00b4d8;
+            text-decoration: none;
+        }
+
+        .age-warning {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .age-warning button {
+            margin-top: 1rem;
+            padding: 0.8rem 2rem;
+            border: none;
+            background: #00b4d8;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="age-warning" id="ageWarning">
+        <h2>⚠️ Acces permis doar persoanelor peste 18 ani</h2>
+        <button onclick="verifyAge()">Am peste 18 ani</button>
+    </div>
+
+    <header>
+        <h1>NordicSnus 🇸🇪</h1>
+        <nav>
+            <a href="#produse">Produse</a>
+            <a href="#contact">Contact</a>
+            <a href="https://www.instagram.com" target="_blank">Instagram</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>Snus original din Suedia</h2>
+        <p>Descoperă experiența autentică scandinavă. Livrare rapidă în toată România.</p>
+        <a href="#produse"><button class="btn">Vezi Produsele</button></a>
+    </section>
+
+    <section class="products" id="produse">
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1620207418302-439b387441b0?auto=format&fit=crop&w=800&q=80" alt="Velo Mint">
+            <h3>Velo Mint 10mg</h3>
+            <p>Răcoritor, intens, perfect pentru începători. 🇸🇪</p>
+            <button class="btn">Comandă</button>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1600180758890-6b94519a4c9e?auto=format&fit=crop&w=800&q=80" alt="Zyn Citrus">
+            <h3>Zyn Citrus 6mg</h3>
+            <p>Aromă proaspătă de lămâie, calitate premium suedeză.</p>
+            <button class="btn">Comandă</button>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1620189507197-fb1a8f3aa50e?auto=format&fit=crop&w=800&q=80" alt="Skruf Strong">
+            <h3>Skruf Strong 12mg</h3>
+            <p>Puternic și autentic — pentru cunoscători.</p>
+            <button class="btn">Comandă</button>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <p>📩 Contact: <a href="mailto:contact@nordicsnus.ro">contact@nordicsnus.ro</a></p>
+        <p>📦 Livrare rapidă în 24-48h | 🚫 +18 | Consum responsabil</p>
+        <p>© 2025 NordicSnus.ro - Toate drepturile rezervate.</p>
+    </footer>
+
+    <script>
+        function verifyAge() {
+            document.getElementById('ageWarning').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
+
